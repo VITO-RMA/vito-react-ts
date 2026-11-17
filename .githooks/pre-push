@@ -1,0 +1,38 @@
+#!/bin/sh
+
+repo_root=$(git rev-parse --show-toplevel) || exit 1
+cd "$repo_root/tobe-app/src/main/frontend" || exit 1
+
+if ! command -v pnpm >/dev/null 2>&1; then
+	printf '%s\n' 'Push aborted: pnpm is required for TypeScript validation.' >&2
+	exit 1
+fi
+
+if [ ! -f node_modules/typescript/bin/tsc ]; then
+	printf '%s\n' 'Push aborted: TypeScript dependencies are missing. Run pnpm install in the frontend directory.' >&2
+	exit 1
+fi
+
+# Git supplies ref metadata on stdin; neither validation nor the prompt may consume it.
+if pnpm run typecheck </dev/null; then
+	exit 0
+fi
+
+printf '%s\n' 'TypeScript validation failed.' >&2
+if [ -n "${CI:-}" ] || ! ( : <>/dev/tty ) 2>/dev/null; then
+	printf '%s\n' 'Push aborted: interactive confirmation is unavailable.' >&2
+	exit 1
+fi
+
+printf '%s' 'Push despite TypeScript errors? [y/N] ' >/dev/tty
+IFS= read -r answer </dev/tty || answer=
+case "$answer" in
+	y|Y|yes|YES|Yes)
+		printf '%s\n' 'Continuing push despite TypeScript errors.' >&2
+		exit 0
+		;;
+	*)
+		printf '%s\n' 'Push aborted.' >&2
+		exit 1
+		;;
+esac

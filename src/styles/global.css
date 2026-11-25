@@ -5,9 +5,11 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * BREATHFIT — Belgian Defence load-management dashboard
- * Palette: tactical olive, gunmetal, tricolor accents (black/gold/red).
- * Typography: Oswald (display, stencil-adjacent) + Inter (body) + JetBrains Mono (data).
+ * VITO styling, based on the VITO website styleguide:
+ * https://vito.projects.calibrate.be/website/html/pages/componenten.html
+ * Palette: navy (text/brand), fluo green (primary buttons), fluo blue (highlights).
+ * Typography: GT Flexa (headings) + Avenir (body), used only when installed
+ * locally; otherwise the system font stack from https://systemfontstack.com.
  */
 
 @theme inline {
@@ -37,75 +39,110 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
 
-  --color-olive: var(--olive);
-  --color-olive-deep: var(--olive-deep);
-  --color-gold: var(--gold);
-  --color-gold-deep: var(--gold-deep);
-  --color-tac-red: var(--tac-red);
-  --color-tac-green: var(--tac-green);
-  --color-tac-amber: var(--tac-amber);
-  --color-panel: var(--panel);
-  --color-panel-2: var(--panel-2);
+  --color-vito-navy: var(--vito-navy);
+  --color-vito-green: var(--vito-green);
+  --color-vito-green-hover: var(--vito-green-hover);
+  --color-vito-blue: var(--vito-blue);
+  --color-vito-red: var(--vito-red);
+  --color-vito-light: var(--vito-light);
 
-  --font-display: "Oswald", "Arial Narrow", sans-serif;
-  --font-sans: "Inter", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-heading:
+    "GT Flexa", "GT-Flexa-Standard-Medium", -apple-system, BlinkMacSystemFont,
+    "Avenir Next", Avenir, "Segoe UI", "Helvetica Neue", "Adwaita Sans",
+    Cantarell, Ubuntu, Roboto, Noto, Helvetica, Arial, sans-serif;
+  --font-sans:
+    Avenir, "Avenir-Book", -apple-system, BlinkMacSystemFont, "Avenir Next",
+    "Segoe UI", "Helvetica Neue", "Adwaita Sans", Cantarell, Ubuntu, Roboto,
+    Noto, Helvetica, Arial, sans-serif;
+  --font-mono:
+    Menlo, Consolas, Monaco, "Adwaita Mono", "Liberation Mono",
+    "Lucida Console", monospace;
 }
 
 :root {
-  --radius: 0.25rem;
+  --radius: 0.375rem;
 
-  /* Tactical dark theme by default */
-  --background: oklch(0.18 0.012 110);
-  --foreground: oklch(0.96 0.01 90);
+  --vito-navy: #002e56;
+  --vito-green: #15ea75;
+  --vito-green-hover: #12d269;
+  --vito-blue: #41d9f9;
+  --vito-red: #d9001b;
+  --vito-light: color-mix(in srgb, var(--vito-navy) 8%, white);
 
-  --panel: oklch(0.22 0.014 110); /* card surface */
-  --panel-2: oklch(0.26 0.016 110); /* elevated */
+  --background: #ffffff;
+  --foreground: var(--vito-navy);
 
-  --card: var(--panel);
-  --card-foreground: var(--foreground);
-  --popover: var(--panel-2);
-  --popover-foreground: var(--foreground);
+  --card: #ffffff;
+  --card-foreground: var(--vito-navy);
+  --popover: #ffffff;
+  --popover-foreground: var(--vito-navy);
 
-  --primary: oklch(0.78 0.15 85); /* tactical gold */
-  --primary-foreground: oklch(0.18 0.012 110);
+  --primary: var(--vito-green);
+  --primary-foreground: var(--vito-navy);
 
-  --secondary: oklch(0.32 0.03 120);
-  --secondary-foreground: var(--foreground);
+  --secondary: var(--vito-navy);
+  --secondary-foreground: #ffffff;
 
-  --muted: oklch(0.28 0.014 110);
-  --muted-foreground: oklch(0.7 0.015 100);
+  --muted: var(--vito-light);
+  --muted-foreground: color-mix(in srgb, var(--vito-navy) 70%, white);
 
-  --accent: oklch(0.4 0.06 120);
-  --accent-foreground: var(--foreground);
+  --accent: var(--vito-light);
+  --accent-foreground: var(--vito-navy);
 
-  --destructive: oklch(0.58 0.21 27);
-  --destructive-foreground: oklch(0.98 0.01 90);
+  --destructive: var(--vito-red);
+  --destructive-foreground: #ffffff;
 
-  --border: oklch(0.34 0.012 110);
-  --input: oklch(0.3 0.014 110);
-  --ring: oklch(0.78 0.15 85);
-
-  --olive: oklch(0.42 0.06 120);
-  --olive-deep: oklch(0.3 0.05 120);
-  --gold: oklch(0.78 0.15 85);
-  --gold-deep: oklch(0.62 0.14 75);
-  --tac-red: oklch(0.62 0.22 25);
-  --tac-green: oklch(0.72 0.18 145);
-  --tac-amber: oklch(0.8 0.17 80);
-
-  --grid-line: color-mix(in oklab, var(--gold) 8%, transparent);
-  --shadow-tactical:
-    0 1px 0 0 color-mix(in oklab, var(--gold) 15%, transparent) inset,
-    0 20px 40px -20px oklch(0 0 0 / 0.6);
+  --border: #e6ebee;
+  --input: color-mix(in srgb, var(--vito-navy) 20%, white);
+  --ring: var(--vito-blue);
 }
 
 .dark {
   color-scheme: dark;
+
+  --background: color-mix(in srgb, var(--vito-navy) 75%, black);
+  --foreground: #ffffff;
+
+  --card: var(--vito-navy);
+  --card-foreground: #ffffff;
+  --popover: var(--vito-navy);
+  --popover-foreground: #ffffff;
+
+  --primary: var(--vito-green);
+  --primary-foreground: var(--vito-navy);
+
+  --secondary: color-mix(in srgb, white 12%, var(--vito-navy));
+  --secondary-foreground: #ffffff;
+
+  --muted: color-mix(in srgb, white 10%, var(--vito-navy));
+  --muted-foreground: color-mix(in srgb, white 70%, var(--vito-navy));
+
+  --accent: color-mix(in srgb, white 15%, var(--vito-navy));
+  --accent-foreground: #ffffff;
+
+  --destructive: #ff4d5e;
+  --destructive-foreground: #ffffff;
+
+  --border: color-mix(in srgb, white 15%, transparent);
+  --input: color-mix(in srgb, white 20%, transparent);
+  --ring: var(--vito-blue);
 }
 
 @layer base {
   * {
     border-color: var(--color-border);
+  }
+
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-heading font-medium;
   }
 }

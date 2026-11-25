@@ -5,3 +5,11 @@ allowBuilds:
   msw: false
 
 blockExoticSubdeps: true
+
+permissions:
+  '@tanstack/react-router':
+    skills: [migrate-from-react-router, react-router, router-query]
+  '@tanstack/router-core':
+    skills: true
+  '@tanstack/router-plugin':
+    skills: true

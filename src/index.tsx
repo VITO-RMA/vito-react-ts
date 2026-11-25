@@ -2,7 +2,11 @@ import React from "react";
 
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 
-import { createRouter, RouterProvider } from "@tanstack/react-router";
+import {
+  createRouter,
+  type ErrorComponentProps,
+  RouterProvider,
+} from "@tanstack/react-router";
 import { t } from "i18next";
 import ReactDOM from "react-dom/client";
 import { ErrorBoundary } from "react-error-boundary";
@@ -50,9 +54,13 @@ const router = createRouter({
       </div>
     </PageBase>
   ),
-  defaultErrorComponent: ({ error }: { error: Error }) => (
+  defaultErrorComponent: (props: ErrorComponentProps) => (
     <PageBase>
-      <h1>{error.message}</h1>
+      <h1>
+        {props.error instanceof Error
+          ? props.error.message
+          : JSON.stringify(props.error)}
+      </h1>
     </PageBase>
   ),
   defaultNotFoundComponent: NotFoundPage,

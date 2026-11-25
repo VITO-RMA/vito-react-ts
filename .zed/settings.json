@@ -10,6 +10,16 @@
         "require_config_file": true,
       },
     },
+    // Tailwind v4 at-rules (@theme, @custom-variant, ...) are unknown to this
+    // server, and it supports neither custom data in Zed nor per-line ignores.
+    // Biome's `noUnknownAtRules` (Tailwind-aware) still checks unknown at-rules.
+    "vscode-css-language-server": {
+      "settings": {
+        "css": {
+          "lint": { "unknownAtRules": "ignore" },
+        },
+      },
+    },
     "tailwindcss-language-server": {
       "settings": {
         "experimental": {
